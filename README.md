@@ -13,17 +13,17 @@ maintained separately.
 Download published builds from the
 [Releases](https://github.com/AeroCore-IO/booster-installer/releases) page.
 
-A release may contain:
+A stable release normally includes these downloadable assets:
 
-- `AeroCore-Booster_v<VERSION>_linux-x86_64.tar.gz` — application and runtime
-  bundle.
-- `AeroCore-Booster_v<VERSION>_linux-x86_64.tar.gz.sha256` — bundle checksum.
-- `AeroCore-Booster-Setup_v<VERSION>_linux-x86_64.AppImage` — online
-  installer.
+- `AeroCore-Booster-Setup_linux-x86_64.AppImage` — small online installer.
+  It downloads the release bundle and checksum when installation is requested;
+  it does not contain the application runtime.
+- `AeroCore-Booster-v<VERSION>_linux-x86_64.tar.gz` — complete application
+  and runtime bundle, including `install.sh` and `manifest.yaml`.
+- `AeroCore-Booster-v<VERSION>_linux-x86_64.tar.gz.sha256` — SHA-256 checksum
+  for that bundle.
 - `AeroCore-Booster-Full-Setup_v<VERSION>_linux-x86_64.AppImage` — offline
-  installer, when published.
-- A component manifest recording the versions and source revisions used in
-  the build.
+  installer; a release may include this asset.
 
 Release candidates use tags such as `v0.1.0-rc.1` and are marked as
 pre-releases. They are intended for testing and may be incomplete or unstable.
@@ -34,10 +34,13 @@ When a SHA-256 file is provided, verify the downloaded artifact before running
 it:
 
 ```bash
-sha256sum --check AeroCore-Booster_v<VERSION>_linux-x86_64.tar.gz.sha256
+sha256sum --check AeroCore-Booster-v<VERSION>_linux-x86_64.tar.gz.sha256
 ```
 
 Compare the result with the checksum published in the same release.
+
+To install from the desktop, double-click an AppImage and follow its prompts.
+From the command line, extract the `.tar.gz` bundle and run `./install.sh`.
 
 ## Licensing
 
